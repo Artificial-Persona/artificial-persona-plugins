@@ -1,0 +1,16 @@
+{
+  "description": "At session start, tell Claude to load the connected persona's AGENTS.md before its first reply. Prints a bundled text file; makes no network calls and reads no credentials.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-context.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
