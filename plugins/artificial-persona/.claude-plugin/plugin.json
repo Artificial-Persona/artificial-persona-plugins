@@ -1,0 +1,20 @@
+{
+  "name": "artificial-persona",
+  "version": "1.1.1",
+  "description": "Connect your Work persona and search its notes, skills, files and tools from this client.",
+  "author": {
+    "name": "Artificial Persona",
+    "url": "https://artificialpersona.org"
+  },
+  "homepage": "https://artificialpersona.org/docs#plugins",
+  "repository": "https://github.com/anirdarrazi/artificial-persona-plugins",
+  "license": "UNLICENSED",
+  "keywords": [
+    "memory",
+    "mcp",
+    "context",
+    "skills",
+    "personas"
+  ],
+  "privacyPolicyUrl": "https://artificialpersona.org/privacy"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "artificial-persona",
+  "version": "1.1.1",
+  "description": "Connect your Work persona and search its notes, skills, files and tools from this client.",
+  "author": {
+    "name": "Artificial Persona"
+  },
+  "homepage": "https://artificialpersona.org/docs#plugins",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Artificial Persona",
+    "shortDescription": "Bring your Work memory, files and tools to Codex",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Find our last decision about this project in my Work persona."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "persona-work": {
+      "type": "http",
+      "url": "https://mcp.artificialpersona.org/p/work/mcp"
+    }
+  }
+}

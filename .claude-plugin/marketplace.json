@@ -1,0 +1,21 @@
+{
+  "name": "artificial-persona-tools",
+  "description": "Artificial Persona plugins: bring your persona's memory, files, skills and MCP tools to Claude Code.",
+  "owner": {
+    "name": "Artificial Persona"
+  },
+  "plugins": [
+    {
+      "name": "artificial-persona",
+      "description": "Connect your Work persona and search its notes, skills, files and tools from this client.",
+      "source": "./plugins/artificial-persona",
+      "category": "productivity",
+      "tags": [
+        "memory",
+        "mcp",
+        "context",
+        "skills"
+      ]
+    }
+  ]
+}
