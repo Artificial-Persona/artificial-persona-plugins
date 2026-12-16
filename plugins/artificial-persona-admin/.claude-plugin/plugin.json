@@ -1,0 +1,20 @@
+{
+  "name": "artificial-persona-admin",
+  "version": "1.0.0",
+  "description": "Manage your Artificial Persona workspaces from your AI client: personas, usage, team members, invitations and the audit log.",
+  "author": {
+    "name": "Artificial Persona",
+    "url": "https://artificialpersona.org"
+  },
+  "homepage": "https://artificialpersona.org/docs#plugins",
+  "repository": "https://github.com/Artificial-Persona/artificial-persona-plugins",
+  "license": "UNLICENSED",
+  "keywords": [
+    "admin",
+    "mcp",
+    "teams",
+    "usage",
+    "audit"
+  ],
+  "privacyPolicyUrl": "https://artificialpersona.org/privacy"
+}

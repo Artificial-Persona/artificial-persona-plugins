@@ -1,0 +1,24 @@
+{
+  "name": "artificial-persona-admin",
+  "version": "1.0.0",
+  "description": "Manage your Artificial Persona workspaces from your AI client: personas, usage, team members, invitations and the audit log.",
+  "author": {
+    "name": "Artificial Persona"
+  },
+  "homepage": "https://artificialpersona.org/docs#plugins",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Artificial Persona Admin",
+    "shortDescription": "Check usage, members and the audit log for your workspaces",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Show me this week's usage for my team and who has pending invitations."
+    ]
+  }
+}

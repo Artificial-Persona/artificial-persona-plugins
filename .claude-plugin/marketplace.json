@@ -16,6 +16,18 @@
         "context",
         "skills"
       ]
+    },
+    {
+      "name": "artificial-persona-admin",
+      "description": "Manage your Artificial Persona workspaces: personas, usage, team members, invitations and the audit log.",
+      "source": "./plugins/artificial-persona-admin",
+      "category": "productivity",
+      "tags": [
+        "admin",
+        "mcp",
+        "teams",
+        "usage"
+      ]
     }
   ]
 }
