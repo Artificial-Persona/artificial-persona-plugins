@@ -29,3 +29,10 @@ If you downloaded the .zip from the docs instead, unpack it and run the same `ma
 Start a new session and sign in to the Work endpoint through your client's MCP authentication prompt. Ask "Which persona is connected?" Then ask to remember a project decision and search for it in your other client. To use Private instead, configure the separate URL from the dashboard. Never put tokens in these files.
 
 [Setup and access controls](https://artificialpersona.org/docs#plugins)
+
+## What this plugin does and what it sends
+
+- Adds one remote MCP server, `persona-work`, at `https://mcp.artificialpersona.org/p/work/mcp`, and one skill (`portable-context`). It runs no local code, hooks or commands, and changes no Claude settings.
+- Your client sends only the tool calls you or the AI make (for example a memory search query or a file path) to Artificial Persona, over HTTPS, signed in with OAuth. Tools you have connected to the persona may in turn call the services you connected there.
+- It does not read your conversation, your computer or your environment variables. Notes are saved only when you ask for it.
+- Data is stored in your Artificial Persona account until you delete it or delete the account. See the [privacy policy](https://artificialpersona.org/privacy). Support: contact@artificialpersona.org.
