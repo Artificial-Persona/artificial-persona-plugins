@@ -5,18 +5,18 @@ Bring your Work persona's notes, files, skills and MCP tools to Claude Code and 
 ## Claude Code
 
 ```sh
-claude plugin marketplace add anirdarrazi/artificial-persona-plugins
+claude plugin marketplace add Artificial-Persona/artificial-persona-plugins
 claude plugin install artificial-persona@artificial-persona-tools
 ```
 
-Or inside a session: `/plugin marketplace add anirdarrazi/artificial-persona-plugins`, then `/plugin install artificial-persona@artificial-persona-tools`.
+Or inside a session: `/plugin marketplace add Artificial-Persona/artificial-persona-plugins`, then `/plugin install artificial-persona@artificial-persona-tools`.
 
 ## Codex
 
 Clone the marketplace, then add it from the cloned folder:
 
 ```sh
-git clone https://github.com/anirdarrazi/artificial-persona-plugins
+git clone https://github.com/Artificial-Persona/artificial-persona-plugins
 cd artificial-persona-plugins
 codex plugin marketplace add .
 codex plugin add artificial-persona@artificial-persona-tools

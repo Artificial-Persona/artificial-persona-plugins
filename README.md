@@ -9,11 +9,11 @@ Plugins that connect [Artificial Persona](https://artificialpersona.org) to your
 ## Install in Claude Code
 
 ```sh
-claude plugin marketplace add anirdarrazi/artificial-persona-plugins
+claude plugin marketplace add Artificial-Persona/artificial-persona-plugins
 claude plugin install artificial-persona@artificial-persona-tools
 ```
 
-Inside a session you can also run `/plugin marketplace add anirdarrazi/artificial-persona-plugins`.
+Inside a session you can also run `/plugin marketplace add Artificial-Persona/artificial-persona-plugins`.
 
 ## Install in Codex
 
