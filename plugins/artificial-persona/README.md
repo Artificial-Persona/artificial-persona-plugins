@@ -32,9 +32,11 @@ Start a new session and sign in to the Work endpoint through your client's MCP a
 
 ## What this plugin does and what it sends
 
-- Adds one remote MCP server, `Artificial Persona Agent`, at `https://mcp.artificialpersona.org/p/work/mcp`, and one skill (`portable-context`). It runs no local code, hooks or commands, and changes no Claude settings.
+- Adds one remote MCP server, `Artificial Persona Agent`, at `https://mcp.artificialpersona.org/p/work/mcp`, and one skill (`portable-context`). Apart from the SessionStart hook below, it runs no local code or commands, and it changes no Claude settings.
 - Your client sends only the tool calls you or the AI make (for example a memory search query or a file path) to Artificial Persona, over HTTPS, signed in with OAuth. Tools you have connected to the persona may in turn call the services you connected there.
 - When you connect, the persona's AGENTS.md (if you wrote one) is sent to your AI client as standing instructions, and the `persona_instructions` tool returns it in full.
 - In Claude Code, a SessionStart hook prints a short bundled note (`hooks/session-context.md`) asking Claude to load the persona's AGENTS.md with `persona_instructions` before its first reply. The hook only runs `cat` on that file: it makes no network calls and reads no credentials.
-- It does not read your conversation, your computer or your environment variables. Notes are saved only when you ask for it.
+- The AI can read and write the connected persona's own context: drive files (text, or binary up to 5 MB per call), folders, AGENTS.md, skills and memory notes. Deleting a file or note needs the exact path or id repeated. Nothing outside that persona is reachable.
+- Memory is automatic and follows the persona's memory template, which you can edit or reset in the dashboard: a profile of the person for user personas (plus work decisions and handoffs), shared working knowledge for team personas, and reflection on its own work for service personas. Sensitive categories, street addresses and secrets are never saved. The AI tells you what it saved and updates notes by key instead of piling them up. Each session starts with a short brief of the relevant notes. Notes that look like secrets are refused.
+- It does not read your conversation, your computer or your environment variables.
 - Data is stored in your Artificial Persona account until you delete it or delete the account. See the [privacy policy](https://artificialpersona.org/privacy). Support: contact@artificialpersona.org.

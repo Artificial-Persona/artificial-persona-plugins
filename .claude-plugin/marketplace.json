@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "artificial-persona",
-      "description": "Connect your Work persona and search its notes, skills, files and tools from this client.",
+      "description": "Connect a persona and read and write its context from this client: files, AGENTS.md instructions, skills and memory, plus its connected tools.",
       "source": "./plugins/artificial-persona",
       "category": "productivity",
       "tags": [
@@ -19,7 +19,7 @@
     },
     {
       "name": "artificial-persona-admin",
-      "description": "Manage your Artificial Persona workspaces: personas, usage, team members, invitations and the audit log.",
+      "description": "Manage Artificial Persona: teams and members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log.",
       "source": "./plugins/artificial-persona-admin",
       "category": "productivity",
       "tags": [

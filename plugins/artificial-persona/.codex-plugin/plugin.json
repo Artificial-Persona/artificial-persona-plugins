@@ -1,7 +1,7 @@
 {
   "name": "artificial-persona",
-  "version": "1.1.7",
-  "description": "Connect your Work persona and search its notes, skills, files and tools from this client.",
+  "version": "1.4.0",
+  "description": "Connect a persona and read and write its context from this client: files, AGENTS.md instructions, skills and memory, plus its connected tools.",
   "author": {
     "name": "Artificial Persona"
   },
