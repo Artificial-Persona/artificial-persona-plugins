@@ -1,6 +1,6 @@
 {
   "name": "artificial-persona-admin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Manage your Artificial Persona workspaces from your AI client: personas, usage, team members, invitations and the audit log.",
   "author": {
     "name": "Artificial Persona"

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "persona-admin": {
+    "Artificial Persona Admin": {
       "type": "http",
       "url": "https://mcp.artificialpersona.org/admin/mcp"
     }

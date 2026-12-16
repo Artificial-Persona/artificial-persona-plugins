@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "persona-work": {
+    "Artificial Persona Agent": {
       "type": "http",
       "url": "https://mcp.artificialpersona.org/p/work/mcp"
     }
