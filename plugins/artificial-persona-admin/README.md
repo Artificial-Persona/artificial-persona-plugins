@@ -33,5 +33,6 @@ Start a new session and sign in through your client's MCP authentication prompt.
 - Read-only by default. Changes work only if you ticked "Also allow changes" when connecting. Team changes are recorded in the team audit log, and team roles apply exactly as in the dashboard.
 - Deleting a persona, file, note, connection, member or team needs the exact name repeated as confirmation.
 - Uploads through a tool call are limited to 5 MB; downloads use 15-minute signed links.
+- Installing a plugin can add only the servers you choose. Publishing to the marketplace stays in the dashboard.
 - It does not read your conversation, your computer or your environment variables.
 - See the [privacy policy](https://artificialpersona.org/privacy). Support: contact@artificialpersona.org.
