@@ -1,6 +1,6 @@
 ---
 name: portable-context
-description: Use when the user asks to recall or save context in Artificial Persona: decisions, handoffs, memory notes, files, skills or the persona's AGENTS.md instructions, or to find the persona's tools.
+description: Use when the user asks to recall or save context in Artificial Persona ("AP", as in "save this to AP"): decisions, handoffs, memory notes, files, skills or the persona's AGENTS.md instructions, or to find the persona's tools.
 ---
 
 The persona owner's standing instructions (AGENTS.md), the persona's memory template and a brief of its memory come with the connection (via `server/discover` or `initialize`). If you do not have them or they were truncated, call `persona_instructions` before your first reply with `topic` set to the current project, page with `nextOffset` until it is null, and follow them. When the connection or `persona_status` indicates that connected upstream MCP servers provide their own usage guides, call `persona_instructions` with `server` set to that server's slug (or read `mcp://<slug>/__instructions`) before invoking its tools. Check the active persona with `persona_status` before reading or saving anything: `/mcp` is the one endpoint for every persona and routes to whichever persona (personal, custom, or team) the user picked during OAuth consent. Only if the user explicitly wants a different persona than the active one reported by `persona_status`, ask them to reconnect and pick that persona on the consent screen.
