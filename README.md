@@ -79,8 +79,8 @@ Tokens are kept by your client after OAuth sign-in. Never put tokens in these fi
 ## What the plugins send
 
 - **Only the calls the AI makes.** A memory search, a file path, a tool call: sent to Artificial Persona over HTTPS, signed in with OAuth. Tools you connected to the persona may in turn call the services you connected there.
-- **No local code, apart from one note.** In Claude Code, the persona plugin's SessionStart hook prints a bundled note asking Claude to load the persona's AGENTS.md before its first reply. It makes no network calls and reads no credentials. The admin plugin runs no local code at all.
-- **Nothing from your computer.** The plugins don't read your conversation, your files or your environment variables, and they change no client settings.
+- **No local code, apart from short startup notes.** In Claude Code and Codex, the persona plugin's hooks print a bundled note asking the AI to load the persona's AGENTS.md before its first reply, a one-line reminder with each prompt and, in a project you linked with `ap link`, this computer's own copy of those instructions. They make no network calls and read no credentials. The admin plugin runs no local code at all.
+- **Nothing from your computer is sent.** The plugins don't read your conversation, and the hooks open only `ap`'s list of linked projects and the files in the project you linked. They change no client settings.
 - **One persona at a time.** The AI can reach only the persona you picked. Deleting a file or note needs the exact path or id repeated, and changes to AGENTS.md, the memory template or pinned skills wait for your approval in the dashboard.
 
 Each plugin's README has the full details: [Artificial Persona](plugins/artificial-persona/README.md) · [Artificial Persona Admin](plugins/artificial-persona-admin/README.md).

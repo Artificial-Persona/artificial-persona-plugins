@@ -1,12 +1,17 @@
 {
-  "description": "At session start, tell Claude to load the connected persona's AGENTS.md before its first reply; on each prompt, add a one-line reminder to search persona memory and skills when relevant. Prints fixed text; makes no network calls and reads no credentials.",
+  "description": "At session start, tell the AI to load the connected persona's AGENTS.md before its first reply and, in a project linked with ap link, show this computer's own copy of it; on each prompt, add a one-line reminder to search persona memory and skills when relevant. Makes no network calls and reads no credentials.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"const fs=require('node:fs'),p=require('node:path'),b=p.resolve(process.env.CLAUDE_PLUGIN_ROOT||(fs.existsSync(p.join('hooks','session-context.md'))?'.':p.join('plugins','artificial-persona')));process.stdout.write(fs.readFileSync(p.join(b,'hooks','session-context.md'),'utf8'))\"",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)process.stdout.write(require('node:fs').readFileSync(p.resolve(r,'hooks','session-context.md'),'utf8'))\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','project-copy.mjs')).href)\"",
             "timeout": 10
           }
         ]
