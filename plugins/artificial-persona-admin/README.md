@@ -22,7 +22,7 @@ codex plugin add artificial-persona-admin@artificial-persona-tools
 
 ## Sign in
 
-Start a new session and sign in through your client's MCP authentication prompt. The consent page is read-only unless you tick "Also allow changes". Tools for a shared workspace need the owner or admin role in it. Disconnect it any time under Access and security → Connected AI apps in the dashboard. Never put tokens in these files.
+Start a new session and sign in through your client's MCP authentication prompt. The consent page is read-only unless you tick "Also allow changes". In a shared workspace you can do what your role allows in the dashboard: managing members, invitations and personas needs the owner or admin role. Disconnect it any time under Access and security → Connected AI apps in the dashboard. Never put tokens in these files.
 
 [Setup and access controls](https://artificialpersona.org/docs#plugins)
 
@@ -37,5 +37,6 @@ Start a new session and sign in through your client's MCP authentication prompt.
 - Uploads through a tool call are limited to 5 MB (`contentBase64`); file operations return `resource_link` metadata and 15-minute signed download links.
 - Installing a plugin can add only the servers you choose. Publishing to the marketplace stays in the dashboard.
 - It does not read your conversation, your computer or your environment variables.
+- Shared workspaces can keep their own support tickets and backlog. The AI can switch these on or off, work with the items, and export them as XML through a link that works for 15 minutes. Deleting one needs its number repeated. Members can work with the tickets they may read and with the backlog; switching, exporting and deleting need the owner or admin role.
 - `admin_contact_support` sends a ticket to Artificial Persona's support when you ask for it, also on a read-only connection. It sends the text and adds the plan, the app's name, the server's version and whether the connection is read-only. You read the answer and can delete the ticket in the dashboard under Support.
 - See the [privacy policy](https://artificialpersona.org/privacy). Support: contact@artificialpersona.org.
