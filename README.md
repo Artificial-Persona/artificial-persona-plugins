@@ -24,7 +24,7 @@ The official plugin marketplace for [Artificial Persona](https://artificialperso
 | | Plugin | What it does |
 | --- | --- | --- |
 | <img src="plugins/artificial-persona/.claude-plugin/icon.png" alt="" width="40"> | [**Artificial Persona**](plugins/artificial-persona/README.md)<br>`artificial-persona` | Connects one persona to your AI client. The AI reads and writes its drive files, AGENTS.md, skills and memory notes, and uses the MCP tools you connected to it. |
-| <img src="plugins/artificial-persona-admin/.claude-plugin/icon.png" alt="" width="40"> | [**Artificial Persona Admin**](plugins/artificial-persona-admin/README.md)<br>`artificial-persona-admin` | Manages your workspaces the way the dashboard does: teams and members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log. Read-only unless you allow changes. |
+| <img src="plugins/artificial-persona-admin/.claude-plugin/icon.png" alt="" width="40"> | [**Artificial Persona Admin**](plugins/artificial-persona-admin/README.md)<br>`artificial-persona-admin` | Manages your workspaces the way the dashboard does: members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log. Read-only unless you allow changes. |
 
 Both are in the `artificial-persona-tools` marketplace. Most people only need **Artificial Persona**.
 
@@ -70,7 +70,7 @@ The plugins wrap remote MCP servers, so any client that supports remote MCP with
 </p>
 
 1. Start a new session and open the MCP sign-in. In Claude Code, run `/mcp` and choose **Artificial Persona Agent**.
-2. Sign in, then pick the workspace and persona (`Work`, `Private`, a custom one or a team persona) on the consent screen.
+2. Sign in, then pick the workspace and persona (`Work`, `Private`, a custom one or a shared persona) on the consent screen.
 3. Ask *"Which persona is connected?"* to confirm.
 4. Try it: ask the AI to remember a project decision, then ask about it from your other client.
 

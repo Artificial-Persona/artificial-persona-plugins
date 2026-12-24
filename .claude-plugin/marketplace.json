@@ -19,12 +19,13 @@
     },
     {
       "name": "artificial-persona-admin",
-      "description": "Manage Artificial Persona: teams and members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log.",
+      "description": "Manage Artificial Persona: workspaces and members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log.",
       "source": "./plugins/artificial-persona-admin",
       "category": "productivity",
       "tags": [
         "admin",
         "mcp",
+        "workspaces",
         "teams",
         "usage"
       ]
