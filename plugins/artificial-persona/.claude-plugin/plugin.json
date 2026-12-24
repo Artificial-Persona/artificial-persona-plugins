@@ -1,6 +1,6 @@
 {
   "name": "artificial-persona",
-  "version": "1.5.6",
+  "version": "1.5.7",
   "displayName": "Artificial Persona Agent",
   "description": "Connect a persona and read and write its context from this client: files, AGENTS.md instructions, skills and memory, plus its connected tools.",
   "author": {

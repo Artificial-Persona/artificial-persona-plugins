@@ -37,4 +37,5 @@ Start a new session and sign in through your client's MCP authentication prompt.
 - Uploads through a tool call are limited to 5 MB (`contentBase64`); file operations return `resource_link` metadata and 15-minute signed download links.
 - Installing a plugin can add only the servers you choose. Publishing to the marketplace stays in the dashboard.
 - It does not read your conversation, your computer or your environment variables.
+- `admin_contact_support` sends a ticket to Artificial Persona's support when you ask for it, also on a read-only connection. It sends the text and adds the plan, the app's name, the server's version and whether the connection is read-only. You read the answer and can delete the ticket in the dashboard under Support.
 - See the [privacy policy](https://artificialpersona.org/privacy). Support: contact@artificialpersona.org.

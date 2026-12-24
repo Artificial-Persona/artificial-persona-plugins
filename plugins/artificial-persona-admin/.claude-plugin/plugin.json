@@ -1,6 +1,6 @@
 {
   "name": "artificial-persona-admin",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "displayName": "Artificial Persona Admin",
   "description": "Manage Artificial Persona from your AI client: workspaces and members, personas, files, skills, AGENTS.md, memory, MCP connections, usage and the audit log.",
   "author": {
