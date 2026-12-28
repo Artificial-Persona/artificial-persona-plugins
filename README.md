@@ -13,7 +13,7 @@
 
 # Artificial Persona plugins
 
-The official plugin marketplace for [Artificial Persona](https://artificialpersona.org), for **Claude Code** and **Codex**. Connect a persona once and every client you use shares the same memory, files, AGENTS.md instructions, skills and connected MCP tools.
+The official plugin marketplace for [Artificial Persona](https://artificialpersona.org), for **Claude Code**, **Cursor**, and **Codex**. Connect a persona once and every client you use shares the same memory, files, AGENTS.md instructions, skills and connected MCP tools.
 
 <p align="center">
   <img src="assets/features.png" alt="Memory: decisions and preferences saved once, recalled in every client. Drive: a shared drive for notes, docs, datasets and artifacts. Skills: your SKILL.md packages, searchable and loaded on demand. MCP tools: servers connected once to the persona, signed in for you." width="100%">
@@ -55,6 +55,14 @@ codex plugin add artificial-persona@artificial-persona-tools
 ```
 
 For the admin plugin, add `artificial-persona-admin@artificial-persona-tools` too.
+
+### Cursor
+
+This repository ships `.cursor-plugin/marketplace.json` and per-plugin `.cursor-plugin/plugin.json` manifests for the Cursor Plugin Marketplace. You can also connect directly in Cursor via remote MCP (`https://mcp.artificialpersona.org/mcp` for Agent, `https://mcp.artificialpersona.org/admin/mcp` for Admin) or test locally by copying `plugins/artificial-persona` into `~/.cursor/plugins/local/artificial-persona`.
+
+### Official MCP Registry
+
+Each plugin folder includes a `server.json` manifest (`io.github.Artificial-Persona/artificial-persona` and `io.github.Artificial-Persona/artificial-persona-admin`) targeting the Streamable HTTP endpoints for `registry.modelcontextprotocol.io`.
 
 ### Any other MCP client
 

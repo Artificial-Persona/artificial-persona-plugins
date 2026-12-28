@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Artificial-Persona/artificial-persona",
+  "title": "Artificial Persona Agent",
+  "description": "Portable AI persona memory, AGENTS.md instructions, files, skills, and connected MCP tools.",
+  "version": "1.6.0",
+  "websiteUrl": "https://artificialpersona.org",
+  "repository": {
+    "url": "https://github.com/Artificial-Persona/artificial-persona-plugins",
+    "source": "github",
+    "subfolder": "plugins/artificial-persona"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.artificialpersona.org/mcp"
+    }
+  ]
+}
