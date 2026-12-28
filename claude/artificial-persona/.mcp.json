@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Artificial Persona Agent": {
+      "type": "http",
+      "url": "https://mcp.artificialpersona.org/mcp"
+    }
+  }
+}
