@@ -13,12 +13,11 @@ import { dirname, join, resolve } from "node:path";
 const MAX_CHARS = 8_000;
 const COPY = join(".artificial-persona", "AGENTS.md");
 
-const env = process.env;
 const configDir =
-  env.AP_CONFIG_DIR ||
+  process.env.AP_CONFIG_DIR ||
   (process.platform === "win32"
-    ? join(env.APPDATA || join(homedir(), "AppData", "Roaming"), "artificial-persona")
-    : join(env.XDG_CONFIG_HOME || join(homedir(), ".config"), "artificial-persona"));
+    ? join(process.env.APPDATA || join(homedir(), "AppData", "Roaming"), "artificial-persona")
+    : join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "artificial-persona"));
 
 function table(name) {
   try {
@@ -43,7 +42,7 @@ function linkedFolder(start) {
 
 /** Claude Code always loads a CLAUDE.md, and ap's block in it already brings in the copy. Codex sets PLUGIN_ROOT and never expands imports. */
 function alreadyLoaded(folder, start) {
-  if (env.PLUGIN_ROOT || sameFolder(folder) !== sameFolder(start)) return false;
+  if (process.env.PLUGIN_ROOT || sameFolder(folder) !== sameFolder(start)) return false;
   return ["CLAUDE.md", join(".claude", "CLAUDE.md"), "CLAUDE.local.md"].some((file) => {
     try {
       return readFileSync(join(folder, file), "utf8").includes("<!-- artificial-persona:start -->");
@@ -54,7 +53,7 @@ function alreadyLoaded(folder, start) {
 }
 
 function message() {
-  const start = env.CLAUDE_PROJECT_DIR || process.cwd();
+  const start = process.env.CLAUDE_PROJECT_DIR || process.cwd();
   const linked = linkedFolder(start);
   if (!linked || alreadyLoaded(linked.dir, start)) return "";
   const file = join(linked.dir, COPY);

@@ -3,7 +3,7 @@
   "name": "io.github.Artificial-Persona/artificial-persona",
   "title": "Artificial Persona Agent",
   "description": "Portable AI persona memory, AGENTS.md instructions, files, skills, and connected MCP tools.",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "websiteUrl": "https://artificialpersona.org",
   "repository": {
     "url": "https://github.com/Artificial-Persona/artificial-persona-plugins",
