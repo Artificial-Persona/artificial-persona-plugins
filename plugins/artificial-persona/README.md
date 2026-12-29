@@ -1,6 +1,13 @@
 # Artificial Persona
 
-Bring your persona's notes, files, skills, AGENTS.md instructions and MCP tools to Claude Code and Codex.
+Bring your persona's notes, files, skills, AGENTS.md instructions and MCP tools to Claude, Claude Code and Codex.
+
+## Claude (web, desktop app and Cowork)
+
+1. Open **Customize > Plugins > Add > Add marketplace** and enter `https://github.com/Artificial-Persona/artificial-persona-plugins`.
+2. Add **Artificial Persona Agent**, open its **Connectors** tab and sign in.
+
+To upload a file instead, download [artificial-persona-claude.zip](https://artificialpersona.org/artificial-persona-claude.zip) and choose **Add > Upload plugin**. Don't unzip it. That file has the connector and the skill, but none of the hooks described below.
 
 ## Claude Code
 
@@ -30,12 +37,18 @@ Start a new session and sign in through your client's MCP authentication prompt:
 
 [Setup and access controls](https://artificialpersona.org/docs#plugins)
 
+## Try it
+
+- "Remember that we chose Postgres for the billing project because we need row-level security."
+- "What did we decide about the billing project, and when?"
+- "Find the onboarding checklist in my persona's files and list the steps still open."
+
 ## What this plugin does and what it sends
 
 - Adds one remote MCP server, `Artificial Persona Agent`, at `https://mcp.artificialpersona.org/mcp` (one endpoint for every persona: it routes to whichever personal or shared persona you pick during sign-in), and one skill (`portable-context`). It speaks dual-era Streamable HTTP MCP (`2026-07-28` `server/discover` and stateless headers alongside `2025-11-25`..`2024-11-05` `initialize`) and the `SEP-2640` Skills extension (`io.modelcontextprotocol/skills`). Apart from the hooks below, it runs no local code or commands, and it changes no Claude settings.
 - Your client sends only the tool and resource calls you or the AI make (for example a memory search query or a file path) to Artificial Persona, over HTTPS, signed in with OAuth. Tools and resources you have connected to the persona may in turn call the services you connected there.
 - When you connect, the persona's AGENTS.md (if you wrote one) is sent to your AI client as standing instructions, and `persona_instructions` returns it in full (or pages a connected upstream MCP server's usage guide when `server` is supplied).
-- In Claude Code and Codex, a SessionStart hook prints a short bundled note (`hooks/session-context.md`) asking the AI to load the persona's AGENTS.md with `persona_instructions` before its first reply, and a UserPromptSubmit hook adds a one-line reminder to search memory and skills. A second SessionStart hook (`hooks/project-copy.mjs`) does something only in a project you linked with `ap link`: it prints this computer's copy of the persona's AGENTS.md, so the instructions are there even when the client drops what the server sends. It shows the copy only when it is exactly the file `ap` wrote, never one that came with a repository. Three additional lightweight lifecycle hooks (`hooks/pre-compact.mjs` on `PreCompact`, `hooks/stop-handoff.mjs` on `Stop`, and `hooks/subagent-context.mjs` on `SubagentStart`) read only hook control metadata on stdin (such as `trigger`, `stop_hook_active`, or `agent_type`) to remind the AI to preserve standing rules across compaction, stage handoffs at turn end (guarded against loops), and scope bundle subagents to their specialist persona slug. Codex runs a plugin's hooks only after you trust them: type `/hooks` once after installing or updating. Each hook starts with one `node -e` line that works on Windows, macOS and Linux, and only writes text to stdout: they make no network calls, read no credentials, and never read your conversation.
+- In Claude Code, Cowork and Codex, a SessionStart hook (`hooks/session-context.mjs`) prints a short bundled note (`hooks/session-context.md`) asking the AI to load the persona's AGENTS.md with `persona_instructions` before its first reply, and a UserPromptSubmit hook (`hooks/prompt-reminder.mjs`) adds a one-line reminder to search memory and skills. A second SessionStart hook (`hooks/project-copy.mjs`) does something only in a project you linked with `ap link`: it prints this computer's copy of the persona's AGENTS.md, so the instructions are there even when the client drops what the server sends. It shows the copy only when it is exactly the file `ap` wrote, never one that came with a repository. Three more hooks use only hook control metadata from stdin (such as `trigger`, `stop_hook_active` or `agent_type`): `hooks/pre-compact.mjs` on `PreCompact` asks for standing rules to survive compaction, `hooks/subagent-context.mjs` on `SubagentStart` scopes bundle subagents to their specialist persona, and `hooks/stop-handoff.mjs` on `Stop` prints nothing unless you set the environment variable `AP_HANDOFF_MODE=enforce`, which asks the AI for one handoff pass at the end of a turn. Claude's chat ignores plugin hooks, so nothing runs there. Codex runs a plugin's hooks only after you trust them: type `/hooks` once after installing or updating. Each hook runs one readable script from the plugin's `hooks` folder with Node.js (Codex starts the same scripts through a `node -e` line) and only writes text to stdout: they make no network calls, read no credentials, and never read your conversation.
 - The AI can read and write the connected persona's own context: drive files and artifacts (`persona://` and `mcp://` resources, `resource_link` blocks, text or binary `blob` up to 5 MB per write), folders, AGENTS.md, `SEP-2640` `skill://` packages (`skills/list`, `skills/get`, `resources/directory/read`, or `persona_search_skills` / `persona_load_skill`), the tools of servers connected to the persona, each listed as `server__tool` and memory notes. Deleting a file or note needs the exact path or id repeated. No other persona is reachable. In a shared workspace the AI also reaches what the workspace shares: the company memory this persona has access to, and the tickets and backlog if they are switched on.
 - Changes to the persona's AGENTS.md, memory template or skills are proposed, not made: you approve or deny each one in the dashboard. Tools you set to Ask first in the dashboard wait for your approval the same way.
 - In an empty persona the AI offers once to set it up with three short questions asked together in one message, saved as memory. Say no and it will not ask again.

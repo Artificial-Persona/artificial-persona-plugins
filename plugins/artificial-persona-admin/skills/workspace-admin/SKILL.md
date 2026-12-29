@@ -1,6 +1,6 @@
 ---
 name: workspace-admin
-description: Use when the user wants to manage Artificial Persona: workspaces, teams and members, personas, drive files, skills, AGENTS.md instructions, memory notes, MCP connections, usage or the audit log.
+description: 'Use when the user wants to manage Artificial Persona: workspaces, teams and members, personas, drive files, skills, AGENTS.md instructions, memory notes, MCP connections, usage or the audit log.'
 ---
 
 Start with admin_list_workspaces to see the personal workspace and each shared workspace, with the user's role. Pass a workspace's slug to other tools as team; leave it out for the personal workspace. Use admin_list_personas to find persona slugs. In a shared workspace it lists only the personas the user can reach: the owner reaches all of them, admins the ones they created or were given, members only the ones they were given. When inviting someone with admin_invite_member, ask which personas they should get and pass their slugs in personas. A member can change everything in those personas unless you pass canWrite (any of files, skills, memory, instructions; [] for read-only) and, to limit file changes to some folders, fileFolders. Ask before limiting. Changing an existing member's permissions is done in the dashboard (Members tab, Edit access, or the persona's Access panel).

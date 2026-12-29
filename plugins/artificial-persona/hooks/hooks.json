@@ -1,17 +1,17 @@
 {
-  "description": "At session start, tell the AI to load the connected persona's AGENTS.md before its first reply and, in a project linked with ap link, show this computer's own copy of it; on each prompt, add a one-line reminder to search persona memory and skills when relevant; before compaction, on subagent start, and at turn end, emit lightweight context/handoff reminders. Makes no network calls, reads no credentials, and never reads conversation transcripts.",
+  "description": "At session start, tell the AI to load the connected persona's AGENTS.md before its first reply and, in a project linked with ap link, show this computer's own copy of it; on each prompt, add a one-line reminder to search persona memory and skills when relevant; before compaction and on subagent start, add a short context reminder; at turn end, do nothing unless AP_HANDOFF_MODE=enforce asks for one handoff pass. Makes no network calls, reads no credentials, and never reads conversation transcripts.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)process.stdout.write(require('node:fs').readFileSync(p.resolve(r,'hooks','session-context.md'),'utf8'))\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-context.mjs\"",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','project-copy.mjs')).href)\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/project-copy.mjs\"",
             "timeout": 10
           }
         ]
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"process.stdout.write('Artificial Persona: if this prompt touches past work, decisions, people or preferences, call persona_search_memory first; for a multi-step task, call persona_search_skills and load a matching skill before starting. Skip this if the persona is not connected.')\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/prompt-reminder.mjs\"",
             "timeout": 5
           }
         ]
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','pre-compact.mjs')).href)\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-compact.mjs\"",
             "timeout": 5
           }
         ]
@@ -44,7 +44,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','stop-handoff.mjs')).href)\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-handoff.mjs\"",
             "timeout": 5
           }
         ]
@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','subagent-context.mjs')).href)\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-context.mjs\"",
             "timeout": 5
           }
         ]

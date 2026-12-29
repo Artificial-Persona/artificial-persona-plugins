@@ -4,6 +4,13 @@ Manage Artificial Persona from Claude Code, Claude or Codex the way the dashboar
 
 Sign-in, passwords, two-factor, API keys, MCP connection credentials, single sign-on and payments stay in the dashboard.
 
+## Claude (web, desktop app and Cowork)
+
+1. Open **Customize > Plugins > Add > Add marketplace** and enter `https://github.com/Artificial-Persona/artificial-persona-plugins`.
+2. Add **Artificial Persona Admin**, open its **Connectors** tab and sign in.
+
+To upload a file instead, download [artificial-persona-admin-claude.zip](https://artificialpersona.org/artificial-persona-admin-claude.zip) and choose **Add > Upload plugin**. Don't unzip it.
+
 ## Claude Code
 
 ```sh
@@ -25,6 +32,12 @@ codex plugin add artificial-persona-admin@artificial-persona-tools
 Start a new session and sign in through your client's MCP authentication prompt. The consent page is read-only unless you tick "Also allow changes". In a shared workspace you can do what your role allows in the dashboard: managing members, invitations and personas needs the owner or admin role. Disconnect it any time under Access and security → Connected AI apps in the dashboard. Never put tokens in these files.
 
 [Setup and access controls](https://artificialpersona.org/docs#plugins)
+
+## Try it
+
+- "Show this week's usage for my workspace and who has pending invitations."
+- "List my personas and which MCP servers each one is connected to."
+- "Create a persona called Support with instructions to answer in a friendly tone. Show me the plan first."
 
 ## What this plugin does and what it sends
 

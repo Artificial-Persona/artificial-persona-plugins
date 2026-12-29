@@ -32,6 +32,12 @@ Both are in the `artificial-persona-tools` marketplace. Most people only need **
 
 You need an Artificial Persona account. [Sign up free](https://artificialpersona.org).
 
+### Claude (web, desktop app and Cowork)
+
+Open **Customize > Plugins > Add > Add marketplace**, enter `https://github.com/Artificial-Persona/artificial-persona-plugins` and add the plugin you want. Then open its **Connectors** tab and sign in.
+
+A ZIP of this whole repository can't be uploaded as a plugin, because it holds two. To upload a file, use [artificial-persona-claude.zip](https://artificialpersona.org/artificial-persona-claude.zip) or [artificial-persona-admin-claude.zip](https://artificialpersona.org/artificial-persona-admin-claude.zip) with **Add > Upload plugin**.
+
 ### Claude Code
 
 ```sh

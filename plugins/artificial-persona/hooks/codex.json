@@ -1,0 +1,65 @@
+{
+  "description": "At session start, tell the AI to load the connected persona's AGENTS.md before its first reply and, in a project linked with ap link, show this computer's own copy of it; on each prompt, add a one-line reminder to search persona memory and skills when relevant; before compaction and on subagent start, add a short context reminder; at turn end, do nothing unless AP_HANDOFF_MODE=enforce asks for one handoff pass. Makes no network calls, reads no credentials, and never reads conversation transcripts.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)process.stdout.write(require('node:fs').readFileSync(p.resolve(r,'hooks','session-context.md'),'utf8'))\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','project-copy.mjs')).href)\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"process.stdout.write('Artificial Persona: if this prompt touches past work, decisions, people or preferences, call persona_search_memory first; for a multi-step task, call persona_search_skills and load a matching skill before starting. Skip this if the persona is not connected.')\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','pre-compact.mjs')).href)\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','stop-handoff.mjs')).href)\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=process.env.CLAUDE_PLUGIN_ROOT||process.env.PLUGIN_ROOT,p=require('node:path');if(r)import(require('node:url').pathToFileURL(p.resolve(r,'hooks','subagent-context.mjs')).href)\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

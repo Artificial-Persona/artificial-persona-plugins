@@ -1,7 +1,7 @@
-// Emits an end-of-turn handoff reminder with a strict loop guard.
+// Optional end-of-turn handoff pass with a strict loop guard.
 // Reads only hook control metadata on stdin (never conversation transcripts, credentials, or network).
-// Default mode emits a lightweight non-blocking reminder; set AP_HANDOFF_MODE=enforce to request one
-// follow-up pass when stop_hook_active / continuationActive is false.
+// Silent by default: plain text from a Stop hook never reaches the AI in Claude Code, and Codex rejects it.
+// Set AP_HANDOFF_MODE=enforce to request one follow-up pass when stop_hook_active / continuationActive is false.
 import { readFileSync } from "node:fs";
 
 function readHookMeta() {
@@ -21,11 +21,8 @@ if (meta.stop_hook_active === true || meta.continuationActive === true) {
   process.exit(0);
 }
 
-const reminder =
-  "Artificial Persona: if this turn produced real work, decisions, or corrections that are not yet recorded, stage concise self-contained facts or a handoff note with memory_stage_observation (never secrets). Skip if nothing notable changed or no persona is connected.";
-
 if (process.env.AP_HANDOFF_MODE === "enforce") {
-  process.stdout.write(JSON.stringify({ decision: "block", reason: reminder }));
-} else {
-  process.stdout.write(`${reminder}\n`);
+  const reason =
+    "Artificial Persona: if this turn produced real work, decisions, or corrections that are not yet recorded, stage concise self-contained facts or a handoff note with memory_stage_observation (never secrets). Skip if nothing notable changed or no persona is connected.";
+  process.stdout.write(JSON.stringify({ decision: "block", reason }));
 }

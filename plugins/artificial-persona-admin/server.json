@@ -3,7 +3,7 @@
   "name": "io.github.Artificial-Persona/artificial-persona-admin",
   "title": "Artificial Persona Admin",
   "description": "Manage Artificial Persona workspaces, personas, files, skills, memory, MCPs, usage, and audit logs.",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "websiteUrl": "https://artificialpersona.org",
   "repository": {
     "url": "https://github.com/Artificial-Persona/artificial-persona-plugins",
