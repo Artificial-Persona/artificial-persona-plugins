@@ -2,7 +2,7 @@
 
 Manage Artificial Persona from Claude Code, Claude or Codex the way the dashboard does: workspaces and members, personas, drive files (create, upload, download), skills, AGENTS.md instructions, memory notes, MCP connections and plugins, usage and the audit log.
 
-Sign-in, passwords, two-factor, API keys, MCP connection credentials, single sign-on and payments stay in the dashboard.
+The plugin cannot manage sign-in, passwords, two-factor authentication, API keys, MCP connection credentials, single sign-on or payments.
 
 ## Claude (web, desktop app and Cowork)
 

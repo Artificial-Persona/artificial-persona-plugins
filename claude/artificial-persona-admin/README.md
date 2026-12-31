@@ -35,7 +35,7 @@ It runs nothing on your computer and changes no Claude settings.
 - It is read-only unless you allowed changes when you signed in, and your role in each workspace still applies.
 - Deleting a persona, file, note, connection, member or workspace needs the exact name repeated.
 - Changes to a persona's instructions, memory template or skills wait for the owner's approval in the dashboard.
-- Passwords, two-factor sign-in, API keys, connection credentials and payments stay in the dashboard.
+- The plugin cannot manage passwords, two-factor sign-in, API keys, connection credentials or payments.
 
 ## Keep, delete or disconnect
 
